@@ -118,6 +118,17 @@ jobs:
           ln -sf /usr/lib/x86_64-linux-gnu/libelf.so /usr/lib/x86_64-linux-gnu/libz.so /tmp/elflib/
           echo "CPATH=/tmp/elfinc" >> "$GITHUB_ENV"
           echo "LIBRARY_PATH=/tmp/elflib" >> "$GITHUB_ENV"
+
+
+    - name: Provide ld next to clang
+      run: |
+          CLANG12=$(find "$KERNEL_ROOT" -maxdepth 8 -type f -name clang-12 -path '*/bin/clang-12' 2>/dev/null | head -1)
+          echo "clang-12: $CLANG12"
+          CLANG_BIN=$(dirname "$CLANG12")
+          ls "$CLANG_BIN" | grep -E '^(ld|ld\.lld|lld)$' || true
+          if [ -e "$CLANG_BIN/ld.lld" ]; then ln -sf ld.lld "$CLANG_BIN/ld"; else ln -sf /usr/bin/ld "$CLANG_BIN/ld"; fi
+          ls -l "$CLANG_BIN/ld"
+          
     - name: Show libelf feature test output
       if: failure()
       run: |
