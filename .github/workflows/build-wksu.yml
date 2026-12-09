@@ -118,7 +118,10 @@ jobs:
           ln -sf /usr/lib/x86_64-linux-gnu/libelf.so /usr/lib/x86_64-linux-gnu/libz.so /tmp/elflib/
           echo "CPATH=/tmp/elfinc" >> "$GITHUB_ENV"
           echo "LIBRARY_PATH=/tmp/elflib" >> "$GITHUB_ENV"
-          
+    - name: Show libelf feature test output
+      if: failure()
+      run: |
+           find "$KERNEL_ROOT/out" \( -name 'test-libelf*.output' -o -name 'test-all.make.output' \) -type f 2>/dev/null | head -5 | while read f; do echo "== $f"; tail -40 "$f"; done      
     - name: Setup Build Environment
       env:
         ANDROID_VER: ${{ inputs.android_version }}
