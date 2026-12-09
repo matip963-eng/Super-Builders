@@ -105,7 +105,8 @@ jobs:
       with:
         name: sukisu-patch
         path: SukiSU_patch
-
+    - name: Install pahole
+      run: sudo apt-get update && sudo apt-get install -y dwarves
     - name: Setup Build Environment
       env:
         ANDROID_VER: ${{ inputs.android_version }}
