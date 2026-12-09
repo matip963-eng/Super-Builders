@@ -121,7 +121,7 @@ jobs:
     - name: Show libelf feature test output
       if: failure()
       run: |
-           find "$KERNEL_ROOT/out" \( -name 'test-libelf*.output' -o -name 'test-all.make.output' \) -type f 2>/dev/null | head -5 | while read f; do echo "== $f"; tail -40 "$f"; done      
+          find "$KERNEL_ROOT/out" \( -name 'test-libelf*.output' -o -name 'test-all.make.output' \) -type f 2>/dev/null | head -5 | while read f; do echo "== $f"; tail -40 "$f"; done      
     - name: Setup Build Environment
       env:
         ANDROID_VER: ${{ inputs.android_version }}
@@ -444,7 +444,10 @@ jobs:
             exit "$BUILD_RC"
           fi
         fi
-
+    - name: Show libelf feature test output
+      if: failure()
+      run: |
+        find "$KERNEL_ROOT/out" \( -name 'test-libelf*.output' -o -name 'test-all.make.output' \) -type f 2>/dev/null | head -5 | while read f; do echo "== $f"; tail -40 "$f"; done
     - name: Dump Build Errors
       if: failure()
       run: |
