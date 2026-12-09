@@ -105,8 +105,10 @@ jobs:
       with:
         name: sukisu-patch
         path: SukiSU_patch
+        
     - name: Install pahole
       run: sudo apt-get update && sudo apt-get install -y dwarves
+      
     - name: Install BTF build deps
       run: |
           sudo apt-get update
@@ -116,6 +118,7 @@ jobs:
           ln -sf /usr/lib/x86_64-linux-gnu/libelf.so /usr/lib/x86_64-linux-gnu/libz.so /tmp/elflib/
           echo "CPATH=/tmp/elfinc" >> "$GITHUB_ENV"
           echo "LIBRARY_PATH=/tmp/elflib" >> "$GITHUB_ENV"
+          
     - name: Setup Build Environment
       env:
         ANDROID_VER: ${{ inputs.android_version }}
